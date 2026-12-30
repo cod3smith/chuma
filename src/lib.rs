@@ -5,9 +5,12 @@
 //! source text -> lexer -> tokens -> parser -> syntax tree -> interpreter
 
 pub mod ast;
+pub mod checker;
+pub mod codegen;
 pub mod error;
 pub mod interp;
 pub mod lexer;
+pub mod packages;
 pub mod parser;
 pub mod token;
 

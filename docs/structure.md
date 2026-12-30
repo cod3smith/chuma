@@ -6,8 +6,18 @@ SPDX-License-Identifier: Apache-2.0
 
 # Chuma folder structure
 
-Create a folder when its first real file arrives, not before. The number in
-brackets is the roadmap milestone that brings it.
+Everything below already exists, so every piece has a home from day one. A number
+in brackets marks a placeholder and is the roadmap milestone
+that fills it. Until then, the file holds only a note about what belongs in it. A
+numbered folder holds only a README.
+
+To list the placeholder files still waiting:
+
+```bash
+git grep -l "Placeholder: [a-z]"
+```
+
+When you add a file the layout doesn't list, add it here too, in the same commit.
 
 ```
 chuma/
@@ -17,7 +27,7 @@ chuma/
   docs/
     design.md             what we decided, and why
     structure.md          this file
-    lessons/              one per milestone
+    lessons/              one per milestone, listed in its README
   src/                    the compiler, written in Rust
     main.rs               the chuma command
     lib.rs                connects the stages
@@ -25,21 +35,33 @@ chuma/
     token.rs  lexer.rs    text to tokens
     ast.rs  parser.rs     tokens to a tree
     interp.rs             runs the tree directly
-    checker/              [4]  rejects bad programs
+    checker/              rejects bad programs
+      mod.rs              [4]
       types.rs            [4]
       ownership.rs        [8]
-    codegen/              [6]  tree to native code
+    codegen/              tree to native code
+      mod.rs              [6]
       llvm.rs             [6]
-      handwritten.rs      side quest
+      handwritten.rs      [side quest, after 6]
     packages.rs           [11] fetches imports from Git
   lib/                    Chuma's own libraries, written in Chuma
-    core/                 [9]  works without an operating system
-    std/                  [9]  files, networking, tasks; built on core
+    core/                 works without an operating system
+      string.chu          [9]
+      list.chu            [9]
+      map.chu             [9]
+    std/                  needs an operating system; built on core
+      files.chu           [9]
+      net.chu             [10]
+      tasks.chu           [10]
+      channels.chu        [10]
   runtime/                [10] task scheduler linked into every program
   tests/
     lexer.rs  parser.rs  interp.rs
+    checker.rs            [4]
+    programs.rs           [3]  runs everything in programs/
     programs/             [3]  Chuma programs with their expected output
-  examples/               [5]  programs worth reading
+  examples/               programs worth reading
+    point.chu             runs at the end of milestone 5
 ```
 
 ## Rules

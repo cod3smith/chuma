@@ -1,0 +1,17 @@
+// SPDX-FileCopyrightText: 2026 Kelyn <kelyn.njeri@gmail.com>
+//
+// SPDX-License-Identifier: Apache-2.0
+
+// The program from docs/design.md. It runs at the end of milestone 5 and
+// should print 25.
+
+struct Point { x: int, y: int }
+
+fn dist2(p: Point) -> int {
+    return p.x * p.x + p.y * p.y
+}
+
+fn main() {
+    let p = Point { x: 3, y: 4 }
+    print(dist2(p))
+}

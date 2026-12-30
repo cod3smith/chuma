@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Kelyn <kelyn.njeri@gmail.com>
+//
+// SPDX-License-Identifier: Apache-2.0
+
+// Placeholder: milestone 10.
+//
+// Starting tasks and waiting for them. The scheduler itself lives in
+// `runtime/`.
